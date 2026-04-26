@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadow-trace"
+version = "0.1.0"
+description = "every artifact deserves a shadow — preserve the negative space of how things are made"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "shadow contributors"}]
+keywords = ["history", "search-shape", "negative-space", "artifact", "creation"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "watchdog>=3.0",
+    "rich>=13.0",
+]
+
+[project.scripts]
+shadow = "shadow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shadow*"]
